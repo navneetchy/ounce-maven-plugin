@@ -48,6 +48,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 
 import org.apache.maven.plugin.logging.Log;
 import org.apache.xerces.dom.DocumentImpl;
+import org.codehaus.mojo.ounce.utils.JspCompilerUtils;
 import org.codehaus.mojo.ounce.utils.Utils;
 import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.util.StringUtils;
@@ -231,9 +232,8 @@ public class OunceCoreXmlSerializer implements OunceCore
                                boolean analyzeStrutsFramework, boolean importStrutsValidation, String projectDir, Log log )
         throws OunceCoreException
     {
-        String[] resolvedJspCompiler = Utils.resolveJspCompilerNameAndType( jspCompilerInfoName, jspCompilerType, log );
-        jspCompilerInfoName = resolvedJspCompiler[0];
-        jspCompilerType = resolvedJspCompiler[1];
+        jspCompilerInfoName = JspCompilerUtils.resolveJspCompilerName( jspCompilerInfoName, jspCompilerType );
+        jspCompilerType = JspCompilerUtils.resolveJspCompilerType( jspCompilerInfoName, jspCompilerType );
 
         // place all of the Project attributes into a property bundle
         Properties projectAttrs = new Properties();
