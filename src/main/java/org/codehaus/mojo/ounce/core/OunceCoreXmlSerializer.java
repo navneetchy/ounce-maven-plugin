@@ -234,7 +234,6 @@ public class OunceCoreXmlSerializer implements OunceCore
     {
         jspCompilerInfoName = JspCompilerUtils.resolveJspCompilerName( jspCompilerInfoName, jspCompilerType );
         jspCompilerType = JspCompilerUtils.resolveJspCompilerType( jspCompilerInfoName, jspCompilerType );
-
         // place all of the Project attributes into a property bundle
         Properties projectAttrs = new Properties();
 

@@ -10,9 +10,9 @@ public class JspCompilerUtils
 {
     private static final String JSP_COMPILER_MAPPING_BUNDLE = "jsp-compiler-mappings";
 
-    private static ResourceBundle getBundle( Locale locale )
+    private static ResourceBundle getBundle()
     {
-        return ResourceBundle.getBundle( JSP_COMPILER_MAPPING_BUNDLE, locale,
+        return ResourceBundle.getBundle( JSP_COMPILER_MAPPING_BUNDLE, Locale.ROOT,
             JspCompilerUtils.class.getClassLoader() );
     }
 
@@ -27,7 +27,7 @@ public class JspCompilerUtils
         {
             try
             {
-                ResourceBundle mappings = getBundle( Locale.ROOT );
+                ResourceBundle mappings = getBundle();
                 for ( String compilerName : mappings.keySet() )
                 {
                     String compilerType = mappings.getString( compilerName );
@@ -52,7 +52,7 @@ public class JspCompilerUtils
         {
             try
             {
-                String compilerType = getBundle( Locale.ROOT ).getString( jspCompilerInfoName );
+                String compilerType = getBundle().getString( jspCompilerInfoName );
                 if ( StringUtils.isNotEmpty( compilerType ) )
                 {
                     return compilerType.trim();
