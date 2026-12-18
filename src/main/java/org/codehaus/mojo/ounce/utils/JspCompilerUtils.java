@@ -9,6 +9,8 @@ import org.codehaus.plexus.util.StringUtils;
 public class JspCompilerUtils
 {
     private static final String JSP_COMPILER_MAPPING_BUNDLE = "jsp-compiler-mappings";
+    private static final String DEFAULT_JSP_COMPILER_NAME = "Tomcat 9";
+    private static final String DEFAULT_JSP_COMPILER_TYPE = "15";
 
     private static ResourceBundle getBundle()
     {
@@ -20,27 +22,22 @@ public class JspCompilerUtils
     {
         if ( StringUtils.isNotEmpty( jspCompilerInfoName ) )
         {
-            return jspCompilerInfoName;
+            String compilerType = findCompilerTypeByName( jspCompilerInfoName );
+            if ( compilerType != null )
+            {
+                return jspCompilerInfoName.trim();
+            }
+            return DEFAULT_JSP_COMPILER_NAME;
         }
 
         if ( StringUtils.isNotEmpty( jspCompilerType ) )
         {
-            try
+            String compilerName = findCompilerNameByType( jspCompilerType );
+            if ( compilerName != null )
             {
-                ResourceBundle mappings = getBundle();
-                for ( String compilerName : mappings.keySet() )
-                {
-                    String compilerType = mappings.getString( compilerName );
-                    if ( StringUtils.isNotEmpty( compilerType ) && compilerType.trim().equals( jspCompilerType.trim() ) )
-                    {
-                        return compilerName.trim();
-                    }
-                }
+                return compilerName;
             }
-            catch ( MissingResourceException e )
-            {
-                return jspCompilerInfoName;
-            }
+            return DEFAULT_JSP_COMPILER_NAME;
         }
 
         return jspCompilerInfoName;
@@ -50,20 +47,64 @@ public class JspCompilerUtils
     {
         if ( StringUtils.isNotEmpty( jspCompilerInfoName ) )
         {
-            try
+            String compilerType = findCompilerTypeByName( jspCompilerInfoName );
+            if ( compilerType != null )
             {
-                String compilerType = getBundle().getString( jspCompilerInfoName );
-                if ( StringUtils.isNotEmpty( compilerType ) )
-                {
-                    return compilerType.trim();
-                }
+                return compilerType;
             }
-            catch ( MissingResourceException e )
+
+            return DEFAULT_JSP_COMPILER_TYPE;
+        }
+
+        if ( StringUtils.isNotEmpty( jspCompilerType ) )
+        {
+            String compilerName = findCompilerNameByType( jspCompilerType );
+            if ( compilerName != null )
             {
-                return jspCompilerType;
+                return findCompilerTypeByName( compilerName );
             }
+
+            return DEFAULT_JSP_COMPILER_TYPE;
         }
 
         return jspCompilerType;
+    }
+
+    private static String findCompilerTypeByName( String compilerName )
+    {
+        try
+        {
+            String compilerType = getBundle().getString( compilerName.trim() );
+            if ( StringUtils.isNotEmpty( compilerType ) )
+            {
+                return compilerType.trim();
+            }
+        }
+        catch ( MissingResourceException e )
+        {
+            return null;
+        }
+        return null;
+    }
+
+    private static String findCompilerNameByType( String compilerType )
+    {
+        try
+        {
+            ResourceBundle mappings = getBundle();
+            for ( String compilerName : mappings.keySet() )
+            {
+                String knownType = mappings.getString( compilerName );
+                if ( StringUtils.isNotEmpty( knownType ) && knownType.trim().equals( compilerType.trim() ) )
+                {
+                    return compilerName.trim();
+                }
+            }
+        }
+        catch ( MissingResourceException e )
+        {
+            return null;
+        }
+        return null;
     }
 }
